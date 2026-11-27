@@ -43,6 +43,13 @@ body {
   color: var(--foreground);
 }
 
+/* Grids default to one column that can shrink (implicit grid tracks grow to fit content), so wide
+   tables/URLs scroll inside their card instead of widening the page. grid-cols-* utilities override this. */
+@layer base {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { min-width: 0; }
+}
+
 @layer components {
   .card { @apply rounded-lg border border-border bg-card; }
   .input { @apply min-w-0 rounded-md border border-border bg-background px-2.5 py-1.5 text-sm outline-none focus:border-accent; }
