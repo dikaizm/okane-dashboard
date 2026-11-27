@@ -46,8 +46,8 @@ export async function Explorer({ title, sub, prospects, searchParams }: {
     <div className="space-y-4">
       <PageHeader title={title} sub={sub} right={<span className="text-sm text-muted">{companies.length} results</span>} />
 
-      <form className="card grid gap-2 p-3 sm:grid-cols-3 lg:grid-cols-6">
-        <input name="q" defaultValue={f.q} placeholder="Search name or domain" aria-label="Search" className="input sm:col-span-2" />
+      <form className="card grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-6">
+        <input name="q" defaultValue={f.q} placeholder="Search name or domain" aria-label="Search" className="input col-span-2" />
         <input name="industry" defaultValue={f.industry} placeholder="Industry" aria-label="Industry" className="input" />
         <input name="country" defaultValue={f.country} placeholder="Country" aria-label="Country" className="input" />
         <input name="size" defaultValue={f.size} placeholder="Company size" aria-label="Company size" className="input" />
@@ -74,7 +74,7 @@ export async function Explorer({ title, sub, prospects, searchParams }: {
           <option value="">Any status</option>
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
-        <div className="flex gap-2 lg:col-span-1">
+        <div className="col-span-2 flex gap-2 sm:col-span-1">
           <button className="btn">Filter</button>
           {active && <Link href="?" className="btn-ghost">Clear</Link>}
         </div>

@@ -18,7 +18,7 @@ export default async function Websites({ searchParams }: PageProps<"/discovery/w
       <div className="card p-4">
         <h2 className="mb-2 text-sm font-medium">Audit a website</h2>
         <Form action={addWebsite.bind(null, null)} className="flex flex-wrap gap-2">
-          <input name="url" required placeholder="acme.co.id" aria-label="Website" className="input min-w-0 flex-1" />
+          <input name="url" required placeholder="acme.co.id" aria-label="Website" className="input w-full min-w-0 sm:w-auto sm:flex-1" />
           <input name="name" placeholder="Company name (if new)" aria-label="Company name" className="input" />
           <button className="btn">Queue audit</button>
         </Form>
@@ -26,7 +26,7 @@ export default async function Websites({ searchParams }: PageProps<"/discovery/w
 
       <Section title={`Websites (${sites.length}) — weakest first`}>
         <form className="flex flex-wrap gap-2">
-          <input name="q" defaultValue={f.q} placeholder="Search URL or company" aria-label="Search" className="input min-w-0 flex-1" />
+          <input name="q" defaultValue={f.q} placeholder="Search URL or company" aria-label="Search" className="input w-full min-w-0 sm:w-auto sm:flex-1" />
           <input name="max_score" type="number" min={0} max={100} defaultValue={f.max_score} placeholder="Score ≤" aria-label="Maximum score" className="input w-28" />
           <select name="status" defaultValue={f.status} aria-label="Status" className="input">
             <option value="">Any status</option>

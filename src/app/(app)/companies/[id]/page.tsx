@@ -160,7 +160,7 @@ function WebsiteTab({ d }: { d: Detail }) {
       <details className="card p-4">
         <summary className="cursor-pointer text-sm font-medium">Audit a website</summary>
         <Form action={addWebsite.bind(null, d.company.id)} className="mt-3 flex flex-wrap gap-2">
-          <input name="url" required placeholder={d.company.website ?? "https://…"} defaultValue={d.company.website ?? ""} aria-label="Website URL" className="input min-w-0 flex-1" />
+          <input name="url" required placeholder={d.company.website ?? "https://…"} defaultValue={d.company.website ?? ""} aria-label="Website URL" className="input w-full min-w-0 sm:w-auto sm:flex-1" />
           <button className="btn">Queue audit</button>
         </Form>
       </details>
@@ -182,7 +182,7 @@ async function WebsiteDetail({ w }: { w: Website }) {
       {w.error && <p className="text-sm text-red-700 dark:text-red-400">{w.error}</p>}
       <div className="space-y-2">
         {screenshots.length > 0 ? (
-          <div className="grid grid-cols-2 items-start gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 items-start gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {screenshots.map((s) => (
               <a key={s.id} href={fileURL(`/files/screenshots/${s.id}`)} target="_blank" rel="noreferrer"
                 className={`card group block overflow-hidden hover:border-accent ${s.viewport === "mobile" ? "" : "col-span-2"}`}>
@@ -207,7 +207,7 @@ async function WebsiteDetail({ w }: { w: Website }) {
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card space-y-3 p-4">
           <h3 className="text-xs font-medium uppercase tracking-wide text-muted">Measured (heuristic audit)</h3>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+          <div className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
             {Object.entries(heuristic?.scores ?? {}).map(([k, v]) => (
               <div key={k} className="flex items-center justify-between gap-2"><span className="capitalize text-muted">{label(k)}</span><Score v={v} /></div>
             ))}

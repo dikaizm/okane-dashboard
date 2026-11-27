@@ -1,16 +1,19 @@
 import { Suspense } from "react";
 import { logout } from "@/app/actions";
-import { Nav, NavLinks } from "./nav";
+import { MobileBar, MobileNav, Nav, NavLinks } from "./nav";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b border-border bg-card p-3 md:sticky md:top-0 md:flex md:h-screen md:w-60 md:shrink-0 md:flex-col md:border-r md:border-b-0">
+    <div className="flex min-h-screen flex-col lg:flex-row">
+      <Suspense fallback={<MobileBar />}>
+        <MobileNav />
+      </Suspense>
+      <aside className="hidden border-r border-border bg-card p-3 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
         <div className="mb-3 px-2.5 text-sm font-semibold tracking-tight">Okane Factory</div>
         <Suspense fallback={<NavLinks path="" />}>
           <Nav />
         </Suspense>
-        <form action={logout} className="mt-auto hidden pt-4 md:block">
+        <form action={logout} className="mt-auto pt-4">
           <button className="px-2.5 text-xs text-muted hover:text-foreground">Sign out</button>
         </form>
       </aside>

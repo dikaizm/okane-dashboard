@@ -19,7 +19,7 @@ export default async function Demand({ searchParams }: PageProps<"/discovery/dem
 
       <Section title={`Signals (${signals.length})`}>
         <form className="flex flex-wrap gap-2">
-          <input name="q" defaultValue={f.q} placeholder="Search title, evidence, company" aria-label="Search" className="input min-w-0 flex-1" />
+          <input name="q" defaultValue={f.q} placeholder="Search title, evidence, company" aria-label="Search" className="input w-full min-w-0 sm:w-auto sm:flex-1" />
           <select name="kind" defaultValue={f.kind} aria-label="Kind" className="input">
             <option value="">Direct + indirect</option>
             <option value="direct">Direct</option>

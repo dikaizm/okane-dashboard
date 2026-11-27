@@ -58,7 +58,7 @@ export default async function Publications({ searchParams }: PageProps<"/discove
 
       <Section title={`Publications (${pubs.length})`}>
         <form className="flex flex-wrap gap-2">
-          <input name="q" defaultValue={f.q} placeholder="Search title, URL, company" aria-label="Search" className="input min-w-0 flex-1" />
+          <input name="q" defaultValue={f.q} placeholder="Search title, URL, company" aria-label="Search" className="input w-full min-w-0 sm:w-auto sm:flex-1" />
           <select name="category" defaultValue={f.category} aria-label="Category" className="input">
             <option value="">Any category</option>
             {settings.publication_categories.concat("other").map((c) => <option key={c} value={c}>{label(c)}</option>)}

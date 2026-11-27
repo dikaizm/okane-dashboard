@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState, type MouseEvent } from "react";
+import { logout } from "@/app/actions";
 
 const NAV: { label: string; href?: string; children?: { label: string; href: string }[] }[] = [
   { label: "Overview", href: "/" },
@@ -24,7 +26,7 @@ const NAV: { label: string; href?: string; children?: { label: string; href: str
 
 export const Nav = () => <NavLinks path={usePathname()} />;
 
-/** Pure nav; rendered with path="" as the static Suspense fallback. */
+/** Vertical nav list; rendered with path="" as the static Suspense fallback. */
 export function NavLinks({ path }: { path: string }) {
   const item = (label: string, href: string, indent = false) => {
     const active = href === "/" ? path === "/" : path.startsWith(href);
@@ -32,7 +34,8 @@ export function NavLinks({ path }: { path: string }) {
       <Link
         key={href}
         href={href}
-        className={`block shrink-0 rounded-md px-2.5 py-1.5 text-sm ${indent ? "md:pl-5" : ""} ${
+        aria-current={active ? "page" : undefined}
+        className={`block rounded-md px-2.5 py-2 text-sm lg:py-1.5 ${indent ? "pl-5" : ""} ${
           active ? "bg-accent/10 font-medium text-accent" : "text-muted hover:text-foreground"
         }`}
       >
@@ -41,13 +44,11 @@ export function NavLinks({ path }: { path: string }) {
     );
   };
   return (
-    <nav className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
+    <nav className="flex flex-col gap-0.5">
       {NAV.map((n) =>
         n.children ? (
-          <div key={n.label} className="contents md:block">
-            <div className="hidden px-2.5 pt-3 pb-1 text-xs font-medium uppercase tracking-wide text-muted md:block">
-              {n.label}
-            </div>
+          <div key={n.label}>
+            <div className="px-2.5 pt-3 pb-1 text-xs font-medium uppercase tracking-wide text-muted">{n.label}</div>
             {n.children.map((c) => item(c.label, c.href, true))}
           </div>
         ) : (
@@ -55,5 +56,47 @@ export function NavLinks({ path }: { path: string }) {
         ),
       )}
     </nav>
+  );
+}
+
+const FLAT: { label: string; href: string }[] = NAV.flatMap((n) => n.children ?? [{ label: n.label, href: n.href! }]);
+const current = (path: string) => FLAT.find((n) => (n.href === "/" ? path === "/" : path.startsWith(n.href)))?.label;
+
+/** Phone/tablet-portrait header: brand + current section, menu button opens the full nav (closes on navigation). */
+export function MobileNav() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const closeOnLink = (e: MouseEvent) => (e.target as HTMLElement).closest("a") && setOpen(false);
+  return <MobileBar open={open} onToggle={() => setOpen(!open)} section={current(path)}>
+    {open && (
+      <div id="mobile-nav" onClick={closeOnLink} className="max-h-[calc(100dvh-3.25rem)] overflow-y-auto border-t border-border px-3 pb-4">
+        <NavLinks path={path} />
+        <form action={logout} className="mt-3 border-t border-border pt-3">
+          <button className="w-full rounded-md px-2.5 py-2 text-left text-sm text-muted hover:text-foreground">Sign out</button>
+        </form>
+      </div>
+    )}
+  </MobileBar>;
+}
+
+export function MobileBar({ open = false, onToggle, section, children }: {
+  open?: boolean; onToggle?: () => void; section?: string; children?: React.ReactNode;
+}) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-border bg-card lg:hidden">
+      <div className="flex h-13 items-center justify-between gap-3 px-4">
+        <div className="min-w-0 truncate text-sm">
+          <span className="font-semibold tracking-tight">Okane</span>
+          {section && <span className="text-muted"> · {section}</span>}
+        </div>
+        <button type="button" onClick={onToggle} disabled={!onToggle} aria-expanded={open} aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"} className="-mr-2 grid size-10 place-items-center rounded-md hover:bg-background">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
+      </div>
+      {children}
+    </header>
   );
 }

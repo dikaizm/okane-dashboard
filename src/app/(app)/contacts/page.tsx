@@ -9,7 +9,7 @@ export default async function Contacts({ searchParams }: PageProps<"/contacts">)
     <div className="space-y-5">
       <PageHeader title="Contacts" sub="Publicly listed professional contacts only, each with its source. Add them from a company page." />
       <form className="flex gap-2">
-        <input name="q" defaultValue={q} placeholder="Search name, role, company" aria-label="Search" className="input min-w-0 flex-1" />
+        <input name="q" defaultValue={q} placeholder="Search name, role, company" aria-label="Search" className="input w-full min-w-0 sm:w-auto sm:flex-1" />
         <button className="btn">Search</button>
       </form>
       <ContactTable contacts={contacts} showCompany />

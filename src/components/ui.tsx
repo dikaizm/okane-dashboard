@@ -32,18 +32,21 @@ export function Section({ title, right, children }: { title: string; right?: Rea
   );
 }
 
+// First column stays visible while a wide table scrolls sideways on small screens.
+const stickyCell = "sticky left-0 z-[1] bg-card";
+
 export function Table({ head, rows, empty = "Nothing here yet." }: { head: string[]; rows: ReactNode[][]; empty?: string }) {
   if (!rows.length) return <div className="card p-6 text-sm text-muted">{empty}</div>;
   return (
     <div className="card overflow-x-auto">
       <table className="w-full text-sm">
         <thead className="border-b border-border">
-          <tr>{head.map((h) => <th key={h} className="th">{h}</th>)}</tr>
+          <tr>{head.map((h, j) => <th key={h || j} className={`th ${j === 0 ? stickyCell : ""}`}>{h}</th>)}</tr>
         </thead>
         <tbody className="divide-y divide-border">
           {rows.map((r, i) => (
             <tr key={i} className="hover:bg-background/60">
-              {r.map((c, j) => <td key={j} className="td">{c}</td>)}
+              {r.map((c, j) => <td key={j} className={`td ${j === 0 ? stickyCell : ""}`}>{c}</td>)}
             </tr>
           ))}
         </tbody>
@@ -117,7 +120,7 @@ export function Tabs({ base, tabs, current }: { base: string; tabs: [string, str
 
 export function Field({ label: l, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
   return (
-    <label className={`grid gap-1 text-xs text-muted ${wide ? "sm:col-span-2" : ""}`}>
+    <label className={`grid min-w-0 gap-1 text-xs text-muted ${wide ? "sm:col-span-2" : ""}`}>
       {l}
       {children}
     </label>
