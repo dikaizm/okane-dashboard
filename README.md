@@ -15,6 +15,13 @@ Login uses the API's `OWNER_PASSWORD` (`POST /api/owner/verify`, shared lockout)
 every page and server action calls the API from the server; PDFs and page renders load straight from the API through
 signed, expiring URLs.
 
+## PWA
+
+Installable (Chrome/Edge: install icon in the address bar; Android: "Add to Home screen"; iOS Safari: Share → Add to
+Home Screen). `src/app/manifest.ts` + icons in `public/` (source: `src/app/icon.svg`). `public/sw.js` caches only
+content-hashed `/_next/static/*`; pages are never cached (private live data) and fall back to `public/offline.html`
+when offline. Bump `VERSION` in `sw.js` to purge caches.
+
 ## Deploy
 
 Vercel project `stelarlab/okane-dashboard`, connected to this repo: push to `main` → production.
