@@ -182,9 +182,10 @@ async function WebsiteDetail({ w }: { w: Website }) {
       {w.error && <p className="text-sm text-red-700 dark:text-red-400">{w.error}</p>}
       <div className="space-y-2">
         {screenshots.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 items-start gap-4 lg:grid-cols-4">
             {screenshots.map((s) => (
-              <a key={s.id} href={fileURL(`/files/screenshots/${s.id}`)} target="_blank" rel="noreferrer" className="card group block overflow-hidden hover:border-accent">
+              <a key={s.id} href={fileURL(`/files/screenshots/${s.id}`)} target="_blank" rel="noreferrer"
+                className={`card group block overflow-hidden hover:border-accent ${s.viewport === "mobile" ? "" : "col-span-2"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fileURL(`/files/screenshots/${s.id}`)} alt={s.label ?? `${s.viewport} screenshot of ${s.page_url}`} loading="lazy"
                   className={`w-full border-b border-border bg-background object-cover object-top ${s.viewport === "mobile" ? "aspect-[9/16]" : "aspect-[16/10]"}`} />
