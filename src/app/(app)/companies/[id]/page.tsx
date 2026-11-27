@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ApiError, get, STATUSES, type Company, type Contact, type Fact, type Opportunity, type Outreach,
-  type Publication, type Settings, type Signal, type Website, type WebsiteAnalysis,
+  fileURL, type Publication, type Screenshot, type Settings, type Signal, type Website, type WebsiteAnalysis,
 } from "@/lib/api";
 import { Form } from "@/components/form";
 import {
-  Badge, Ext, Field, fmtDate, label, one, PriorityBadge, Score, Section, StatusBadge, Table, Tabs,
+  BackLink, Badge, Chevron, Ext, Field, fmtDate, label, one, PriorityBadge, Score, Section, StatusBadge, Table, Tabs,
 } from "@/components/ui";
 import {
   addContact, addFact, addOpportunity, addWebsite, draftOutreach, reaudit,
@@ -44,7 +44,7 @@ export default async function CompanyPage({ params, searchParams }: PageProps<"/
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/companies" className="text-xs text-muted hover:text-foreground">← Companies</Link>
+          <BackLink href="/companies">Companies</BackLink>
           <h1 className="text-xl font-semibold tracking-tight">{c.name}</h1>
           <div className="text-sm text-muted">
             {[c.industry, [c.city, c.country].filter(Boolean).join(", "), c.size_class].filter(Boolean).join(" · ") || "No profile yet"}
@@ -169,7 +169,7 @@ function WebsiteTab({ d }: { d: Detail }) {
 }
 
 async function WebsiteDetail({ w }: { w: Website }) {
-  const { analyses } = await get<{ analyses: WebsiteAnalysis[] }>(`/websites/${w.id}`);
+  const { analyses, screenshots } = await get<{ analyses: WebsiteAnalysis[]; screenshots: Screenshot[] }>(`/websites/${w.id}`);
   const heuristic = analyses.find((a) => a.source === "heuristic");
   const m = (heuristic?.measured ?? {}) as Record<string, unknown>;
   const broken = (m.broken_links as { url: string; status: number }[] | undefined) ?? [];
@@ -180,6 +180,29 @@ async function WebsiteDetail({ w }: { w: Website }) {
         <Form action={reaudit.bind(null, w.id)}><button className="btn-ghost text-xs">Re-audit</button></Form>
       </span>}>
       {w.error && <p className="text-sm text-red-700 dark:text-red-400">{w.error}</p>}
+      <div className="space-y-2">
+        {screenshots.length > 0 ? (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {screenshots.map((s) => (
+              <a key={s.id} href={fileURL(`/files/screenshots/${s.id}`)} target="_blank" rel="noreferrer" className="card group block overflow-hidden hover:border-accent">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={fileURL(`/files/screenshots/${s.id}`)} alt={s.label ?? `${s.viewport} screenshot of ${s.page_url}`} loading="lazy"
+                  className={`w-full border-b border-border bg-background object-cover object-top ${s.viewport === "mobile" ? "aspect-[9/16]" : "aspect-[16/10]"}`} />
+                <div className="space-y-0.5 p-2 text-xs">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="truncate font-medium text-foreground">{s.label ?? new URL(s.page_url).pathname}</span>
+                    <Badge>{s.viewport}</Badge>
+                  </div>
+                  <div className="truncate text-muted">#{s.id} · {s.created_by ?? "uploaded"} · {fmtDate(s.created_at)}</div>
+                  {s.note && <p className="line-clamp-2 text-muted">{s.note}</p>}
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-muted">No screenshots yet. Agents attach them with MCP <code>save_website_screenshot</code>.</p>
+        )}
+      </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card space-y-3 p-4">
           <h3 className="text-xs font-medium uppercase tracking-wide text-muted">Measured (heuristic audit)</h3>
@@ -208,10 +231,11 @@ async function WebsiteDetail({ w }: { w: Website }) {
               <div className="flex justify-between"><span className="font-medium capitalize">{a.source} {a.model && <span className="text-muted">· {a.model}</span>}</span><Score v={a.overall_score} /></div>
               <div className="flex flex-wrap gap-2 text-xs">{Object.entries(a.scores).map(([k, v]) => <Badge key={k}>{label(k)} {v}</Badge>)}</div>
               {a.ai_findings.length > 0 && <ul className="list-disc space-y-1 pl-4 text-xs">{a.ai_findings.map((f, i) => (
-                <li key={i}><span className="font-medium">{f.area}</span> {f.issue} {f.recommendation && <span className="text-muted">→ {f.recommendation}</span>}</li>
+                <li key={i}><span className="font-medium">{f.area}</span> {f.issue} {f.recommendation && <span className="inline-flex items-baseline gap-1 text-muted"><Chevron className="self-center" />{f.recommendation}</span>}</li>
               ))}</ul>}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {a.screenshots.map((s) => <img key={s} src={s} alt="Website screenshot" className="rounded border border-border" />)}
+              {a.screenshots.map((s) => <img key={s} src={/^\d+$/.test(String(s)) ? fileURL(`/files/screenshots/${s}`) : String(s)}
+                alt="Screenshot referenced by this analysis" className="max-h-64 rounded border border-border object-cover object-top" />)}
               <div className="text-xs text-muted">{a.created_by} · {fmtDate(a.created_at)}</div>
             </div>
           ))}

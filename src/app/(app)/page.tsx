@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { get, STATUSES, type Company, type Stats } from "@/lib/api";
 import { HBar, Histogram, Trend } from "@/components/charts";
-import { PageHeader, Section, Stat } from "@/components/ui";
+import { Chevron, PageHeader, Section, Stat } from "@/components/ui";
 import { CompanyTable } from "./explorer";
 
 export default async function Overview() {
@@ -63,7 +63,7 @@ export default async function Overview() {
         <section className="card p-4"><h2 className="mb-1 text-sm font-medium">Opportunities by service</h2><HBar data={s.by_category} /></section>
       </div>
 
-      <Section title="Top prospects" right={<Link href="/prospects" className="text-sm text-accent">View all →</Link>}>
+      <Section title="Top prospects" right={<Link href="/prospects" className="inline-flex items-center gap-0.5 text-sm text-accent">View all<Chevron /></Link>}>
         <CompanyTable companies={top} />
       </Section>
     </div>

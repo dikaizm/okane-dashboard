@@ -141,3 +141,33 @@ export function Stat({ label: l, value, href }: { label: string; value: ReactNod
   );
   return href ? <Link href={href} className="card block p-4 hover:border-accent">{body}</Link> : <div className="card p-4">{body}</div>;
 }
+
+/** Chevron icon; decorative — the adjacent text carries the meaning. */
+export function Chevron({ dir = "right", className = "" }: { dir?: "left" | "right"; className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.75}
+      strokeLinecap="round" strokeLinejoin="round" className={`inline-block size-3.5 shrink-0 ${className}`}>
+      <path d={dir === "left" ? "M10 3.5 5.5 8l4.5 4.5" : "M6 3.5 10.5 8 6 12.5"} />
+    </svg>
+  );
+}
+
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="inline-flex items-center gap-0.5 text-xs text-muted hover:text-foreground">
+      <Chevron dir="left" />
+      {children}
+    </Link>
+  );
+}
+
+/** Inline path like Settings › Connectors › Add custom connector. */
+export function Crumbs({ items }: { items: ReactNode[] }) {
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      {items.map((it, i) => (
+        <span key={i} className="inline-flex items-center gap-1">{i > 0 && <Chevron className="text-muted" />}{it}</span>
+      ))}
+    </span>
+  );
+}

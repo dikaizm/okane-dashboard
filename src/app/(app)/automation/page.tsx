@@ -1,6 +1,6 @@
 import { get, type Run, type Settings } from "@/lib/api";
 import { Form } from "@/components/form";
-import { Field, fmtDate, label, PageHeader, Section, Table } from "@/components/ui";
+import { Crumbs, Field, fmtDate, label, PageHeader, Section, Table } from "@/components/ui";
 import { revokeClient, runDiscovery, saveAutomation } from "@/app/actions";
 
 export default async function Automation() {
@@ -61,9 +61,9 @@ export default async function Automation() {
             <div className="space-y-1">
               <div className="font-medium">claude.ai (web, desktop, mobile)</div>
               <ol className="list-decimal space-y-0.5 pl-5 text-muted">
-                <li>Settings → Connectors → <em>Add custom connector</em></li>
+                <li><Crumbs items={["Settings", "Connectors", <em key="a">Add custom connector</em>]} /></li>
                 <li>Name <code>Okane</code>, URL above, leave OAuth fields empty</li>
-                <li>Click Connect → approve with your owner password (same as dashboard login)</li>
+                <li><Crumbs items={["Click Connect", "approve with your owner password (same as dashboard login)"]} /></li>
               </ol>
             </div>
             <div className="space-y-1">

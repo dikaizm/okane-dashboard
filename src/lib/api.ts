@@ -54,7 +54,13 @@ export type Website = {
 export type WebsiteAnalysis = {
   id: number; website_id: number; source: string; overall_score: number | null; scores: Record<string, number>;
   measured: Record<string, unknown>; ai_findings: { area?: string; issue?: string; evidence?: string; recommendation?: string }[];
-  screenshots: string[]; model: string | null; created_at: string; created_by: string | null;
+  screenshots: (string | number)[]; model: string | null; created_at: string; created_by: string | null;
+};
+
+export type Screenshot = {
+  id: number; website_id: number; company_id: number | null; page_url: string; viewport: string; label: string | null;
+  note: string | null; mime: string; width: number | null; height: number | null; bytes: number;
+  source: "server" | "agent"; created_by: string | null; created_at: string;
 };
 
 export type Assessment = {

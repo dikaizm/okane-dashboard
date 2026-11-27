@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { fileURL, ApiError, get, type Company, type Publication, type PublicationAnalysis, type Settings } from "@/lib/api";
 import { Form } from "@/components/form";
 import { PubCard } from "@/components/records";
-import { Badge, Ext, Field, fmtDate, label, one, Score, Section, StatusBadge } from "@/components/ui";
+import { BackLink, Badge, Ext, Field, fmtDate, label, one, Score, Section, StatusBadge } from "@/components/ui";
 import { correctPublication } from "@/app/actions";
 
 type Detail = { publication: Publication; text_excerpt: string | null; analyses: PublicationAnalysis[]; history: Publication[] };
@@ -27,7 +27,7 @@ export default async function PublicationPage({ params, searchParams }: PageProp
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/discovery/publications" className="text-xs text-muted hover:text-foreground">← Publications</Link>
+        <BackLink href="/discovery/publications">Publications</BackLink>
         <h1 className="text-xl font-semibold tracking-tight">{p.title ?? p.url}</h1>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
           <StatusBadge s={p.status} />
