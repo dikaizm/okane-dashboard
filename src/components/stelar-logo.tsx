@@ -1,33 +1,28 @@
 import { useId } from "react";
 
 /**
- * Stelar logo (from stelar-web/assets/logo/stelar.svg). The symbol keeps its brand gradient; the wordmark uses
- * currentColor so it reads on both the light and dark theme: set the colour with a text-* class.
- * Gradient/clip ids are per instance so several logos can share a page.
+ * Stelar logo (from the official stelar.svg). The symbol keeps its brand gradient; the wordmark uses currentColor
+ * so it reads on both the light and dark theme: set the colour with a text-* class. The file's full-canvas mask
+ * and clip are dropped (they cover exactly the viewBox). Gradient ids are per instance so logos can share a page.
  */
 export function StelarLogo({ className = "" }: { className?: string }) {
   const p = "stelar" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <svg viewBox="0 0 251 49" fill="none" role="img" aria-label="Stelarea" className={className}>
-      <g clipPath={`url(#${p}c)`}>
-        <path d="M68.3501 40.21H55.8701V35.78H68.3501C69.9601 35.78 71.2701 34.47 71.2701 32.86C71.2701 31.25 69.9601 29.94 68.3501 29.94H63.2201C59.1701 29.94 55.8701 26.64 55.8701 22.59C55.8701 18.54 59.1701 15.24 63.2201 15.24H75.7001V19.67H63.2201C61.6101 19.67 60.3001 20.98 60.3001 22.59C60.3001 24.2 61.6101 25.51 63.2201 25.51H68.3501C72.4001 25.51 75.7001 28.81 75.7001 32.86C75.7001 36.91 72.4001 40.21 68.3501 40.21Z" fill="currentColor" />
-        <path d="M179.44 40.21H175.01V27.58C175.01 20.78 180.54 15.25 187.34 15.25H194.84V19.68H187.34C182.98 19.68 179.44 23.22 179.44 27.58V40.21Z" fill="currentColor" />
-        <path d="M96.9803 40.21H93.4803C86.4803 40.21 80.7803 34.51 80.7803 27.51V8.04004H85.2103V27.51C85.2103 32.07 88.9203 35.78 93.4803 35.78H96.9803V40.21Z" fill="currentColor" />
-        <path d="M143.5 40.21H141.29C134.29 40.21 128.59 34.51 128.59 27.51V8.04004H133.02V27.51C133.02 32.07 136.73 35.78 141.29 35.78H143.5V40.21Z" fill="currentColor" />
-        <path d="M170.02 27.72H165.59V40.22H170.02V27.72Z" fill="currentColor" />
-        <path d="M157.53 40.21C150.65 40.21 145.05 34.61 145.05 27.73C145.05 20.85 150.65 15.25 157.53 15.25C164.41 15.25 170.01 20.85 170.01 27.73C170.01 34.61 164.41 40.21 157.53 40.21ZM157.53 19.68C153.09 19.68 149.48 23.29 149.48 27.73C149.48 32.17 153.09 35.78 157.53 35.78C161.97 35.78 165.58 32.17 165.58 27.73C165.58 23.29 161.97 19.68 157.53 19.68Z" fill="currentColor" />
-        <path d="M250.25 27.72H245.82V40.22H250.25V27.72Z" fill="currentColor" />
-        <path d="M237.77 40.21C230.89 40.21 225.29 34.61 225.29 27.73C225.29 20.85 230.89 15.25 237.77 15.25C244.65 15.25 250.25 20.85 250.25 27.73C250.25 34.61 244.65 40.21 237.77 40.21ZM237.77 19.68C233.33 19.68 229.72 23.29 229.72 27.73C229.72 32.17 233.33 35.78 237.77 35.78C242.21 35.78 245.82 32.17 245.82 27.73C245.82 23.29 242.21 19.68 237.77 19.68Z" fill="currentColor" />
-        <path d="M95.8303 15.25H80.7803V19.68H95.8303V15.25Z" fill="currentColor" />
-        <path d="M117.36 40.21H111.97C105.09 40.21 99.4902 34.61 99.4902 27.73C99.4902 20.85 105.09 15.25 111.97 15.25C118.85 15.25 124.45 20.85 124.45 27.73V29.94H104.23C105.19 33.31 108.3 35.78 111.97 35.78H117.36V40.21ZM104.22 25.52H119.71C118.75 22.15 115.64 19.68 111.96 19.68C108.28 19.68 105.18 22.15 104.22 25.52Z" fill="currentColor" />
-        <path d="M214.54 40.21H209.15C202.27 40.21 196.67 34.61 196.67 27.73C196.67 20.85 202.27 15.25 209.15 15.25C216.03 15.25 221.63 20.85 221.63 27.73V29.94H201.41C202.37 33.31 205.48 35.78 209.15 35.78H214.54V40.21ZM201.4 25.52H216.89C215.93 22.15 212.82 19.68 209.14 19.68C205.46 19.68 202.36 22.15 201.4 25.52Z" fill="currentColor" />
-        <path d="M0 42.1499L29.49 12.6599C37.63 20.7999 37.63 34.0099 29.49 42.1499C21.35 50.2899 8.14 50.2899 0 42.1499Z" fill={`url(#${p}0)`} />
-        <path d="M36.0398 6.10988L6.54982 35.5999C-1.59018 27.4599 -1.59018 14.2499 6.54982 6.10988C14.6898 -2.03012 27.8998 -2.03012 36.0398 6.10988Z" fill={`url(#${p}1)`} />
-        <path d="M29.4902 12.6598L13.1102 29.0398C8.59021 24.5198 8.59021 17.1798 13.1102 12.6598C17.6302 8.13978 24.9702 8.13978 29.4902 12.6598Z" fill="#1E5DAB" />
-        <path d="M6.5498 35.6L22.9298 19.22C27.4498 23.74 27.4498 31.08 22.9298 35.6C18.4098 40.12 11.0698 40.12 6.5498 35.6Z" fill="#1E5DAB" />
-      </g>
+    <svg viewBox="0 0 194 48" fill="none" role="img" aria-label="Stelar" className={className}>
+      <path d="M67.9817 39.9956H55.569V35.5895H67.9817C69.5831 35.5895 70.886 34.2866 70.886 32.6852C70.886 31.0839 69.5831 29.781 67.9817 29.781H62.8794C58.8512 29.781 55.569 26.4987 55.569 22.4706C55.569 18.4424 58.8512 15.1602 62.8794 15.1602H75.2921V19.5663H62.8794C61.278 19.5663 59.9751 20.8692 59.9751 22.4706C59.9751 24.0719 61.278 25.3748 62.8794 25.3748H67.9817C72.0099 25.3748 75.2921 28.657 75.2921 32.6852C75.2921 36.7134 72.0099 39.9956 67.9817 39.9956Z" fill="currentColor" />
+      <path d="M178.473 39.9955H174.067V27.4335C174.067 20.6701 179.567 15.1699 186.331 15.1699H193.79V19.5761H186.331C181.994 19.5761 178.473 23.097 178.473 27.4335V39.9955Z" fill="currentColor" />
+      <path d="M96.4575 39.9947H92.9764C86.0141 39.9947 80.3448 34.3254 80.3448 27.3632V7.99805H84.7509V27.3731C84.7509 31.9085 88.4409 35.5985 92.9764 35.5985H96.4575V40.0047V39.9947Z" fill="currentColor" />
+      <path d="M142.727 39.9947H140.529C133.567 39.9947 127.897 34.3254 127.897 27.3632V7.99805H132.303V27.3731C132.303 31.9085 135.993 35.5985 140.529 35.5985H142.727V40.0047V39.9947Z" fill="currentColor" />
+      <path d="M169.104 27.5723H164.698V40.0049H169.104V27.5723Z" fill="currentColor" />
+      <path d="M156.681 39.9955C149.838 39.9955 144.269 34.4256 144.269 27.5827C144.269 20.7398 149.838 15.1699 156.681 15.1699C163.524 15.1699 169.094 20.7398 169.094 27.5827C169.094 34.4256 163.524 39.9955 156.681 39.9955ZM156.681 19.5761C152.265 19.5761 148.675 23.1666 148.675 27.5827C148.675 31.9988 152.265 35.5893 156.681 35.5893C161.097 35.5893 164.688 31.9988 164.688 27.5827C164.688 23.1666 161.097 19.5761 156.681 19.5761Z" fill="currentColor" />
+      <path d="M95.3137 15.1699H80.3448V19.5761H95.3137V15.1699Z" fill="currentColor" />
+      <path d="M116.728 39.9955H111.367C104.524 39.9955 98.954 34.4256 98.954 27.5827C98.954 20.7398 104.524 15.1699 111.367 15.1699C118.21 15.1699 123.78 20.7398 123.78 27.5827V29.7808H103.668C104.623 33.1326 107.717 35.5893 111.367 35.5893H116.728V39.9955ZM103.659 25.3846H119.065C118.11 22.0327 115.017 19.5761 111.357 19.5761C107.697 19.5761 104.613 22.0327 103.659 25.3846Z" fill="currentColor" />
+      <path d="M0 41.9229L29.3311 12.5918C37.4273 20.6879 37.4273 33.8268 29.3311 41.9229C21.235 50.0191 8.09615 50.0191 0 41.9229Z" fill={`url(#${p}0)`} />
+      <path d="M35.8459 6.07797L6.51474 35.4091C-1.58141 27.3129 -1.58141 14.1741 6.51474 6.07797C14.6109 -2.01818 27.7497 -2.01818 35.8459 6.07797Z" fill={`url(#${p}1)`} />
+      <path d="M29.3311 12.5924L13.0393 28.8842C8.5437 24.3885 8.5437 17.0881 13.0393 12.5924C17.535 8.0968 24.8354 8.0968 29.3311 12.5924Z" fill="#1E5DAB" />
+      <path d="M6.51477 35.4091L22.8165 19.1074C27.3122 23.6031 27.3122 30.9035 22.8165 35.3992C18.3209 39.8948 11.0204 39.8948 6.52472 35.3992L6.51477 35.4091Z" fill="#1E5DAB" />
       <defs>
-        <linearGradient id={`${p}0`} x1="36.86" y1="20.0399" x2="7.37" y2="49.5299" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${p}0`} x1="36.6614" y1="19.932" x2="7.33029" y2="49.2632" gradientUnits="userSpaceOnUse">
           <stop stopColor="#72D0F6" stopOpacity="0.2" />
           <stop offset="0.15" stopColor="#5FC6F0" stopOpacity="0.38" />
           <stop offset="0.35" stopColor="#49BBEA" stopOpacity="0.6" />
@@ -36,7 +31,7 @@ export function StelarLogo({ className = "" }: { className?: string }) {
           <stop offset="0.88" stopColor="#24A9E0" stopOpacity="0.97" />
           <stop offset="1" stopColor="#22A8E0" />
         </linearGradient>
-        <linearGradient id={`${p}1`} x1="-0.820176" y1="28.2299" x2="28.6698" y2="-1.26012" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${p}1`} x1="-0.815558" y1="28.0788" x2="28.5156" y2="-1.25233" gradientUnits="userSpaceOnUse">
           <stop stopColor="#72D0F6" stopOpacity="0.2" />
           <stop offset="0.15" stopColor="#5FC6F0" stopOpacity="0.38" />
           <stop offset="0.35" stopColor="#49BBEA" stopOpacity="0.6" />
@@ -45,9 +40,6 @@ export function StelarLogo({ className = "" }: { className?: string }) {
           <stop offset="0.88" stopColor="#24A9E0" stopOpacity="0.97" />
           <stop offset="1" stopColor="#22A8E0" />
         </linearGradient>
-        <clipPath id={`${p}c`}>
-          <rect width="250.25" height="48.26" fill="white" />
-        </clipPath>
       </defs>
     </svg>
   );
@@ -58,9 +50,9 @@ export function Brand({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <div className="text-sm font-semibold tracking-tight">Okane Factory</div>
-      <a href="https://stelarlab.co" target="_blank" rel="noopener" aria-label="by Stelarea"
+      <a href="https://stelarlab.co" target="_blank" rel="noopener" aria-label="by Stelar"
         className="mt-1 inline-flex items-center gap-1.5 text-[10px] leading-none text-muted hover:text-foreground">
-        by <StelarLogo className="h-2.5 w-auto text-foreground" />
+        by <StelarLogo className="h-3 w-auto text-foreground" />
       </a>
     </div>
   );
