@@ -57,6 +57,13 @@ export type WebsiteAnalysis = {
   screenshots: (string | number)[]; model: string | null; created_at: string; created_by: string | null;
 };
 
+export type Site = {
+  id: number; company_id: number; slug: string; key: string; brief: string; published: boolean;
+  current_version: number; created_at: string; updated_at: string; url: string;
+};
+export type SiteVersion = { version: number; note: string | null; created_by: string | null; created_at: string; bytes: number };
+export type SiteState = { site: Site | null; versions: SiteVersion[] };
+
 export type Screenshot = {
   id: number; website_id: number; company_id: number | null; page_url: string; viewport: string; label: string | null;
   note: string | null; mime: string; width: number | null; height: number | null; bytes: number;

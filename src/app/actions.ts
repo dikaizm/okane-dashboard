@@ -187,3 +187,19 @@ export async function revokeClient(id: string, _: State, fd: FormData) {
   void fd;
   return attempt(() => send(`/oauth/clients/${encodeURIComponent(id)}`, "DELETE", {}), "Revoked");
 }
+
+// ---- prospect redesign sites ----
+
+export async function saveSiteBrief(companyId: number, _: State, fd: FormData) {
+  return attempt(() => send(`/companies/${companyId}/site/brief`, "PUT", { brief: String(fd.get("brief") ?? "") }), "Brief saved");
+}
+
+export async function rotateSiteKey(companyId: number, _: State, fd: FormData) {
+  void fd;
+  return attempt(() => send(`/companies/${companyId}/site/rotate-key`, "POST", {}), "New key issued — the old link no longer works");
+}
+
+export async function setSitePublished(companyId: number, published: boolean, _: State, fd: FormData) {
+  void fd;
+  return attempt(() => send(`/companies/${companyId}/site`, "PATCH", { published }), published ? "Site is live" : "Site is offline");
+}

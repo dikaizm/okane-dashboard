@@ -22,6 +22,12 @@ Home Screen). `src/app/manifest.ts` + icons in `public/` (source: `src/app/icon.
 content-hashed `/_next/static/*`; pages are never cached (private live data) and fall back to `public/offline.html`
 when offline. Bump `VERSION` in `sw.js` to purge caches.
 
+## Site tab (prospect redesign pages)
+
+Company page → **Site**: write the design brief, see the public link (`dev.stelarlab.co/site/{company}?key=…`), preview it
+(desktop/phone, sandboxed iframe), version history, rotate the key, unpublish / go live. Agents build and publish the page
+through MCP (`get_site`, `save_site_brief`, `publish_site`); the API serves it inside a black "Made with ♥ by Stelar" bar.
+
 ## Deploy
 
 Vercel project `stelarlab/okane-dashboard`, connected to this repo: push to `main` → production.

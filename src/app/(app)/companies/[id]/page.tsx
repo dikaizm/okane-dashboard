@@ -2,15 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ApiError, get, STATUSES, type Company, type Contact, type Fact, type Opportunity, type Outreach,
-  fileURL, type Publication, type Screenshot, type Settings, type Signal, type Website, type WebsiteAnalysis,
+  fileURL, type Publication, type Screenshot, type Settings, type Signal, type SiteState, type Website, type WebsiteAnalysis,
 } from "@/lib/api";
+import { CopyButton } from "@/components/copy-button";
 import { Form } from "@/components/form";
 import {
   BackLink, Badge, Chevron, Ext, Field, fmtDate, label, one, PriorityBadge, Score, Section, StatusBadge, Table, Tabs,
 } from "@/components/ui";
 import {
-  addContact, addFact, addOpportunity, addWebsite, draftOutreach, reaudit,
-  updateCompany, updateOutreach,
+  addContact, addFact, addOpportunity, addWebsite, draftOutreach, reaudit, rotateSiteKey, saveSiteBrief,
+  setSitePublished, updateCompany, updateOutreach,
 } from "@/app/actions";
 import { ContactTable, OpportunityCard, OutreachCard, PubCard, SignalForm, SignalList } from "@/components/records";
 
@@ -21,7 +22,7 @@ type Detail = {
 
 const TABS: [string, string][] = [
   ["overview", "Overview"], ["publications", "Publications"], ["website", "Website"],
-  ["opportunities", "Opportunities"], ["contacts", "Contacts"], ["outreach", "Outreach"],
+  ["opportunities", "Opportunities"], ["contacts", "Contacts"], ["outreach", "Outreach"], ["site", "Site"],
 ];
 
 export default async function CompanyPage({ params, searchParams }: PageProps<"/companies/[id]">) {
@@ -71,6 +72,7 @@ export default async function CompanyPage({ params, searchParams }: PageProps<"/
       {tab === "opportunities" && <OpportunitiesTab d={d} />}
       {tab === "contacts" && <ContactsTab d={d} />}
       {tab === "outreach" && <OutreachTab d={d} />}
+      {tab === "site" && <SiteTab d={d} view={one(sp.view)} />}
     </div>
   );
 }
@@ -332,6 +334,83 @@ function OutreachTab({ d }: { d: Detail }) {
           <div><button className="btn">Save draft</button></div>
         </Form>
       </details>
+    </div>
+  );
+}
+
+const BRIEF_HINT = `What should the redesigned one-page site look like?
+• Goal & audience (e.g. get investors to the latest reports)
+• Tone & style (calm, premium, playful…)
+• Colours / brand (keep their blue? new palette?)
+• Sections (hero, services, reports, contact…)
+• Must-keep content, and references you like`;
+
+async function SiteTab({ d, view }: { d: Detail; view: string }) {
+  const c = d.company;
+  const { site, versions } = await get<SiteState>(`/companies/${c.id}/site`);
+  const live = !!site?.published;
+  const phone = view === "phone";
+  return (
+    <div className="space-y-6">
+      <Section title="Redesign concept page" right={
+        <span className="flex flex-wrap items-center gap-2 text-xs text-muted">
+          {site ? <Badge tone={live ? "ok" : site.current_version ? "warn" : "muted"}>{live ? "Live" : site.current_version ? "Offline" : "No page yet"}</Badge> : <Badge>Not started</Badge>}
+          {site && site.current_version > 0 && <>version {site.current_version} · updated {fmtDate(site.updated_at)}</>}
+        </span>}>
+        {site && site.current_version > 0 ? (
+          <div className="card space-y-3 p-4 text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <code className="min-w-0 flex-1 break-all rounded bg-background px-2 py-1.5 text-xs">{site.url}</code>
+              <CopyButton text={site.url} />
+              <a href={site.url} target="_blank" rel="noreferrer" className="btn-ghost">Open</a>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Form action={rotateSiteKey.bind(null, c.id)}><button className="btn-ghost">Rotate key</button></Form>
+              <Form action={setSitePublished.bind(null, c.id, !live)}><button className="btn-ghost">{live ? "Unpublish" : "Go live"}</button></Form>
+            </div>
+            <p className="text-xs text-muted">
+              Anyone with the link can view it; the page is hidden from search engines. Rotating the key kills old links.
+              {!live && " While offline, agents can save new versions but only you can put it back live."}
+            </p>
+          </div>
+        ) : (
+          <div className="card p-4 text-sm text-muted">
+            No page published yet. Save a brief below, then ask an agent: <em>“Build the redesign site for {c.name} using the saved brief and publish it.”</em>
+          </div>
+        )}
+      </Section>
+
+      <Section title="Brief">
+        <Form action={saveSiteBrief.bind(null, c.id)} className="card grid gap-2 p-4">
+          <textarea name="brief" rows={8} defaultValue={site?.brief ?? ""} placeholder={BRIEF_HINT} aria-label="Design brief" className="input" />
+          <div className="flex items-center gap-3"><button className="btn">Save brief</button>
+            <span className="text-xs text-muted">Agents read this with <code>get_site</code>. You can also describe the redesign directly in the agent chat.</span></div>
+        </Form>
+      </Section>
+
+      {site && site.current_version > 0 && (
+        <Section title="Preview" right={
+          <nav className="flex gap-1 text-xs">
+            {[["", "Desktop"], ["phone", "Phone"]].map(([v, l]) => (
+              <Link key={l} href={`/companies/${c.id}?tab=site${v ? `&view=${v}` : ""}`}
+                className={`rounded-md px-2 py-1 ${view === v || (!view && !v) ? "bg-accent/10 text-accent" : "text-muted hover:text-foreground"}`}>{l}</Link>
+            ))}
+          </nav>}>
+          <div className="card overflow-hidden p-2">
+            <iframe src={site.url} title={`Preview of ${c.name} redesign`} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              className={`mx-auto block rounded border border-border bg-white ${phone ? "w-[390px] max-w-full" : "w-full"}`} style={{ height: phone ? 760 : 620 }} />
+          </div>
+        </Section>
+      )}
+
+      {versions.length > 0 && (
+        <Section title={`Versions (${versions.length})`}>
+          <Table head={["Version", "Note", "By", "When", "Size"]}
+            rows={versions.map((v) => [
+              <span key="v" className="inline-flex items-center gap-2 font-medium">v{v.version}{v.version === site?.current_version && <Badge tone="outline">current</Badge>}</span>,
+              v.note ?? "—", <span key="b" className="text-xs text-muted">{v.created_by}</span>, fmtDate(v.created_at), `${Math.ceil(v.bytes / 1024)} KB`])} />
+        </Section>
+      )}
     </div>
   );
 }
