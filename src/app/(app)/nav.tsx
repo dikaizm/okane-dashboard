@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/app/actions";
 import { LinkPending } from "@/components/link-pending";
+import { Brand } from "@/components/stelar-logo";
 
 const NAV: { label: string; href?: string; children?: { label: string; href: string }[] }[] = [
   { label: "Overview", href: "/" },
@@ -73,15 +74,16 @@ export function MobileNav() {
   const open = openOn === path;
   return <MobileBar open={open} onToggle={() => setOpenOn(open ? null : path)} section={current(path)}>
     {open && (
-      <div id="mobile-nav" className="max-h-[calc(100dvh-3.25rem)] overflow-y-auto border-t border-border px-3 pb-4"
+      <div id="mobile-nav" className="max-h-[calc(100dvh-3.25rem)] overflow-y-auto border-t border-border px-3 pb-4 pt-3"
         onClick={(e) => { // tapping the current page won't change the path: close directly
           const a = (e.target as HTMLElement).closest("a");
-          if (a && new URL(a.href).pathname === path) setOpenOn(null);
+          if (a && a.origin === location.origin && a.pathname === path) setOpenOn(null);
         }}>
         <NavLinks path={path} />
         <form action={logout} className="mt-3 border-t border-border pt-3">
           <button className="w-full rounded-md px-2.5 py-2 text-left text-sm text-muted hover:text-foreground">Sign out</button>
         </form>
+        <Brand className="mt-3 border-t border-border px-2.5 pt-3" />
       </div>
     )}
   </MobileBar>;

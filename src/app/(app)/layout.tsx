@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Brand } from "@/components/stelar-logo";
 import { logout } from "@/app/actions";
 import { MobileBar, MobileNav, Nav, NavLinks } from "./nav";
 
@@ -13,7 +14,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <MobileNav />
       </Suspense>
       <aside className="hidden border-r border-border bg-card p-3 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
-        <div className="mb-3 px-2.5 text-sm font-semibold tracking-tight">Okane Factory</div>
+        <Brand className="mb-3 px-2.5" />
         <Suspense fallback={<NavLinks path="" />}>
           <Nav />
         </Suspense>
