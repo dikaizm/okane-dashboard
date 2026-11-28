@@ -103,7 +103,7 @@ export function Score({ v }: { v: number | null | undefined }) {
 
 export function Tabs({ base, tabs, current }: { base: string; tabs: [string, string][]; current: string }) {
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b border-border">
+    <nav className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {tabs.map(([key, name]) => (
         <Link
           key={key}

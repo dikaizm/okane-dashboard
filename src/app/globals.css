@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark; /* native scrollbars, form controls follow the theme */
   --background: #f8f8f9;
   --foreground: #18181b;
   --card: #ffffff;
