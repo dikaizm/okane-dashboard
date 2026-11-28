@@ -25,7 +25,7 @@ when offline. Bump `VERSION` in `sw.js` to purge caches.
 ## Site tab (prospect redesign pages)
 
 Company page → **Site**: write the design brief, see the public link (`dev.stelarlab.co/site/{company}?key=…`), preview it
-(desktop/phone, sandboxed iframe), version history, rotate the key, unpublish / go live. Agents build and publish the page
+(desktop/phone, sandboxed iframe), version history, change the address (old ones redirect), rotate the key, unpublish / go live. Agents build and publish the page
 through MCP (`get_site`, `save_site_brief`, `publish_site`); the API serves it inside a black "Made with ♥ by Stelar" bar.
 
 ## Deploy

@@ -203,3 +203,7 @@ export async function setSitePublished(companyId: number, published: boolean, _:
   void fd;
   return attempt(() => send(`/companies/${companyId}/site`, "PATCH", { published }), published ? "Site is live" : "Site is offline");
 }
+
+export async function setSiteAddress(companyId: number, _: State, fd: FormData) {
+  return attempt(() => send(`/companies/${companyId}/site/slug`, "PUT", { slug: String(fd.get("slug") ?? "") }), "Address changed — the old one redirects here");
+}

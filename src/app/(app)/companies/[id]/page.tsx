@@ -11,7 +11,7 @@ import {
 } from "@/components/ui";
 import {
   addContact, addFact, addOpportunity, addWebsite, draftOutreach, reaudit, rotateSiteKey, saveSiteBrief,
-  setSitePublished, updateCompany, updateOutreach,
+  setSiteAddress, setSitePublished, updateCompany, updateOutreach,
 } from "@/app/actions";
 import { ContactTable, OpportunityCard, OutreachCard, PubCard, SignalForm, SignalList } from "@/components/records";
 
@@ -347,7 +347,7 @@ const BRIEF_HINT = `What should the redesigned one-page site look like?
 
 async function SiteTab({ d, view }: { d: Detail; view: string }) {
   const c = d.company;
-  const { site, versions } = await get<SiteState>(`/companies/${c.id}/site`);
+  const { site, versions, previous_addresses: previous = [] } = await get<SiteState>(`/companies/${c.id}/site`);
   const live = !!site?.published;
   const phone = view === "phone";
   return (
@@ -364,6 +364,17 @@ async function SiteTab({ d, view }: { d: Detail; view: string }) {
               <CopyButton text={site.url} />
               <a href={site.url} target="_blank" rel="noreferrer" className="btn-ghost">Open</a>
             </div>
+            <Form action={setSiteAddress.bind(null, c.id)} className="flex flex-wrap items-center gap-2">
+              <label className="flex min-w-0 flex-1 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs text-muted focus-within:border-accent">
+                <span className="shrink-0">{new URL(site.url).host}/site/</span>
+                <input name="slug" defaultValue={site.slug} aria-label="Site address" minLength={3} maxLength={60} required
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-foreground outline-none" />
+              </label>
+              <button className="btn-ghost">Change address</button>
+            </Form>
+            {previous.length > 0 && (
+              <p className="text-xs text-muted">Earlier addresses still redirect here: {previous.map((p) => <code key={p} className="mr-1.5 rounded bg-background px-1">{p}</code>)}</p>
+            )}
             <div className="flex flex-wrap gap-2">
               <Form action={rotateSiteKey.bind(null, c.id)}><button className="btn-ghost">Rotate key</button></Form>
               <Form action={setSitePublished.bind(null, c.id, !live)}><button className="btn-ghost">{live ? "Unpublish" : "Go live"}</button></Form>
