@@ -3,6 +3,7 @@ import { get, qs, STATUSES, type Company, type Settings } from "@/lib/api";
 import { Form } from "@/components/form";
 import { Field, fmtDate, label, one, PageHeader, PriorityBadge, Score, StatusBadge, Table } from "@/components/ui";
 import { createCompany } from "@/app/actions";
+import { LinkPending } from "@/components/link-pending";
 
 export function CompanyTable({ companies }: { companies: Company[] }) {
   return (
@@ -11,7 +12,7 @@ export function CompanyTable({ companies }: { companies: Company[] }) {
       empty="No companies match."
       rows={companies.map((c) => [
         <div key="n">
-          <Link href={`/companies/${c.id}`} className="font-medium hover:text-accent">{c.name}</Link>
+          <Link href={`/companies/${c.id}`} className="font-medium hover:text-accent has-[[data-pending]]:text-accent">{c.name}<LinkPending /></Link>
           {c.domain && c.domain !== c.name && <div className="text-xs text-muted">{c.domain}</div>}
         </div>,
         c.industry ?? "—",

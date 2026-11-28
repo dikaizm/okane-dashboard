@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LinkPending } from "./link-pending";
 
 export const label = (s?: string | null) => (s ? s.replaceAll("_", " ") : "—");
 
@@ -108,10 +109,11 @@ export function Tabs({ base, tabs, current }: { base: string; tabs: [string, str
           key={key}
           href={`${base}?tab=${key}`}
           className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-sm ${
-            key === current ? "border-accent font-medium text-foreground" : "border-transparent text-muted hover:text-foreground"
+            key === current ? "border-accent font-medium text-foreground" : "border-transparent text-muted hover:text-foreground has-[[data-pending]]:border-accent/50 has-[[data-pending]]:text-foreground"
           }`}
         >
           {name}
+          <LinkPending />
         </Link>
       ))}
     </nav>
@@ -142,7 +144,7 @@ export function Stat({ label: l, value, href }: { label: string; value: ReactNod
       <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
     </>
   );
-  return href ? <Link href={href} className="card block p-4 hover:border-accent">{body}</Link> : <div className="card p-4">{body}</div>;
+  return href ? <Link href={href} className="card block p-4 hover:border-accent has-[[data-pending]]:border-accent">{body}<LinkPending /></Link> : <div className="card p-4">{body}</div>;
 }
 
 /** Chevron icon; decorative — the adjacent text carries the meaning. */
@@ -160,6 +162,7 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
     <Link href={href} className="inline-flex items-center gap-0.5 text-xs text-muted hover:text-foreground">
       <Chevron dir="left" />
       {children}
+      <LinkPending />
     </Link>
   );
 }

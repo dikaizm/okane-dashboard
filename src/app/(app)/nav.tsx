@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type MouseEvent } from "react";
+import { useState } from "react";
 import { logout } from "@/app/actions";
+import { LinkPending } from "@/components/link-pending";
 
 const NAV: { label: string; href?: string; children?: { label: string; href: string }[] }[] = [
   { label: "Overview", href: "/" },
@@ -36,10 +37,11 @@ export function NavLinks({ path }: { path: string }) {
         href={href}
         aria-current={active ? "page" : undefined}
         className={`block rounded-md px-2.5 py-2 text-sm lg:py-1.5 ${indent ? "pl-5" : ""} ${
-          active ? "bg-accent/10 font-medium text-accent" : "text-muted hover:text-foreground"
+          active ? "bg-accent/10 font-medium text-accent" : "text-muted hover:text-foreground has-[[data-pending]]:bg-accent/10 has-[[data-pending]]:text-accent"
         }`}
       >
         {label}
+        <LinkPending />
       </Link>
     );
   };
@@ -65,11 +67,17 @@ const current = (path: string) => FLAT.find((n) => (n.href === "/" ? path === "/
 /** Phone/tablet-portrait header: brand + current section, menu button opens the full nav (closes on navigation). */
 export function MobileNav() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
-  const closeOnLink = (e: MouseEvent) => (e.target as HTMLElement).closest("a") && setOpen(false);
-  return <MobileBar open={open} onToggle={() => setOpen(!open)} section={current(path)}>
+  // The menu remembers the path it was opened on, so it closes by itself once a navigation commits —
+  // links stay mounted meanwhile and can show their pending state.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === path;
+  return <MobileBar open={open} onToggle={() => setOpenOn(open ? null : path)} section={current(path)}>
     {open && (
-      <div id="mobile-nav" onClick={closeOnLink} className="max-h-[calc(100dvh-3.25rem)] overflow-y-auto border-t border-border px-3 pb-4">
+      <div id="mobile-nav" className="max-h-[calc(100dvh-3.25rem)] overflow-y-auto border-t border-border px-3 pb-4"
+        onClick={(e) => { // tapping the current page won't change the path: close directly
+          const a = (e.target as HTMLElement).closest("a");
+          if (a && new URL(a.href).pathname === path) setOpenOn(null);
+        }}>
         <NavLinks path={path} />
         <form action={logout} className="mt-3 border-t border-border pt-3">
           <button className="w-full rounded-md px-2.5 py-2 text-left text-sm text-muted hover:text-foreground">Sign out</button>

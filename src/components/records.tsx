@@ -2,6 +2,7 @@ import Link from "next/link";
 import { fileURL, type Contact, type Opportunity, type Outreach, type Publication, type Signal } from "@/lib/api";
 import { addSignal, reviewOpportunity, type State } from "@/app/actions";
 import { Form } from "./form";
+import { LinkPending } from "./link-pending";
 import { Badge, Ext, Field, fmtDate, label, PriorityBadge, Score, StatusBadge, Table } from "./ui";
 
 export function SignalList({ signals, showCompany }: { signals: Signal[]; showCompany?: boolean }) {
@@ -110,7 +111,8 @@ export function SignalForm({ companyId, companies }: { companyId: number | null;
 
 export function PubCard({ p }: { p: Publication }) {
   return (
-    <Link href={`/discovery/publications/${p.id}`} className="card group block overflow-hidden hover:border-accent">
+    <Link href={`/discovery/publications/${p.id}`} className="card group block overflow-hidden hover:border-accent has-[[data-pending]]:border-accent">
+      <LinkPending />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={fileURL(`/files/publications/${p.id}/pages/1`, 360)} alt={`Cover of ${p.title ?? "publication"}`} loading="lazy"
         className="aspect-[3/4] w-full border-b border-border bg-background object-cover object-top" />

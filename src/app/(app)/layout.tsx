@@ -2,6 +2,10 @@ import { Suspense } from "react";
 import { logout } from "@/app/actions";
 import { MobileBar, MobileNav, Nav, NavLinks } from "./nav";
 
+// Navigations wait for the real page (~100–150 ms) instead of flashing a loading fallback: React keeps a shown
+// fallback for ≥300 ms, which made every click slower. Links show a pending state for instant feedback.
+export const instant = false;
+
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fileURL, get, qs, type Publication, type Run, type Settings } from "@/lib/api";
 import { Form } from "@/components/form";
+import { LinkPending } from "@/components/link-pending";
 import { Ext, Field, fmtDate, label, one, PageHeader, Score, Section, StatusBadge, Table } from "@/components/ui";
 import { addPublication, runDiscovery } from "@/app/actions";
 
@@ -78,7 +79,7 @@ export default async function Publications({ searchParams }: PageProps<"/discove
               ? <img key="t" src={fileURL(`/files/publications/${p.id}/pages/1`, 120)} alt="" loading="lazy" className="h-14 w-10 rounded-sm border border-border object-cover object-top" />
               : <div key="t" className="h-14 w-10 rounded-sm border border-dashed border-border" />,
             <div key="n" className="max-w-80">
-              <Link href={`/discovery/publications/${p.id}`} className="line-clamp-2 font-medium hover:text-accent">{p.title ?? p.search_title ?? p.url}</Link>
+              <Link href={`/discovery/publications/${p.id}`} className="line-clamp-2 font-medium hover:text-accent">{p.title ?? p.search_title ?? p.url}<LinkPending /></Link>
               <div className="truncate text-xs"><Ext href={p.url} /></div>
               {p.error && <div className="text-xs text-red-700 dark:text-red-400">{p.error}</div>}
             </div>,

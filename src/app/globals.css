@@ -45,6 +45,8 @@ body {
 
 /* Grids default to one column that can shrink (implicit grid tracks grow to fit content), so wide
    tables/URLs scroll inside their card instead of widening the page. grid-cols-* utilities override this. */
+@keyframes okane-progress { from { transform: scaleX(0.08); } to { transform: scaleX(0.92); } }
+
 @layer base {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .grid > * { min-width: 0; }

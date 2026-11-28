@@ -3,6 +3,7 @@ import { get, STATUSES, type Company, type Stats } from "@/lib/api";
 import { HBar, Histogram, Trend } from "@/components/charts";
 import { Chevron, PageHeader, Section, Stat } from "@/components/ui";
 import { CompanyTable } from "./explorer";
+import { LinkPending } from "@/components/link-pending";
 
 export default async function Overview() {
   const [s, top] = await Promise.all([get<Stats>("/stats"), get<Company[]>("/companies?prospects=1&limit=8")]);
@@ -63,7 +64,7 @@ export default async function Overview() {
         <section className="card p-4"><h2 className="mb-1 text-sm font-medium">Opportunities by service</h2><HBar data={s.by_category} /></section>
       </div>
 
-      <Section title="Top prospects" right={<Link href="/prospects" className="inline-flex items-center gap-0.5 text-sm text-accent">View all<Chevron /></Link>}>
+      <Section title="Top prospects" right={<Link href="/prospects" className="inline-flex items-center gap-0.5 text-sm text-accent">View all<Chevron /><LinkPending /></Link>}>
         <CompanyTable companies={top} />
       </Section>
     </div>
